@@ -1,4 +1,5 @@
 import { defineType } from 'sanity'
+import leadSourceField from './lead-source-field'
 
 const contact = defineType({
   name: "contact",
@@ -90,6 +91,7 @@ const contact = defineType({
       },
       initialValue: "new",
     },
+    leadSourceField,
   ],
   // Custom preview for list view
   preview: {
@@ -97,14 +99,17 @@ const contact = defineType({
       title: 'name',
       subtitle: 'company',
       email: 'email',
-      submittedAt: 'submittedAt'
+      submittedAt: 'submittedAt',
+      source: 'leadSource.utmSource',
+      referrer: 'leadSource.referrer',
     },
     prepare(value: any) {
-      const { title, subtitle, email, submittedAt } = value;
+      const { title, subtitle, email, submittedAt, source, referrer } = value;
       const date = submittedAt ? new Date(submittedAt).toLocaleDateString() : 'No date';
+      const from = source || referrer;
       return {
         title: `${title} (${subtitle})`,
-        subtitle: `${email} • ${date}`,
+        subtitle: `${email} • ${date}${from ? ` • ${from}` : ''}`,
       };
     },
   },

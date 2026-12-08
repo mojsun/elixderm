@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from 'next-sanity'
 import clientConfig from '@/sanity/config/client-config'
+import { cleanLeadSource, describeLeadSource, escapeHtml } from '@/app/lib/leadSource'
 
 const sanityClient = createClient({
   ...clientConfig,
@@ -46,7 +47,9 @@ interface ProductBriefData {
 
 export async function POST(request: NextRequest) {
   try {
-    const data: ProductBriefData = await request.json()
+    // The campaign tags of the visit are checked here rather than saved as sent.
+    const { leadSource: sentSource, ...data }: ProductBriefData & { leadSource?: unknown } = await request.json()
+    const leadSource = cleanLeadSource(sentSource)
 
     if (!data.name || !data.email || !data.brandName || !data.productName) {
       return NextResponse.json(
@@ -59,6 +62,7 @@ export async function POST(request: NextRequest) {
       _type: 'productBrief',
       submittedAt: new Date().toISOString(),
       ...data,
+      ...(leadSource ? { leadSource } : {}),
     })
 
     // Send notification email to team
@@ -71,7 +75,7 @@ export async function POST(request: NextRequest) {
         to: ['hello@elixderm.com'],
         replyTo: data.email,
         subject: `New Product Brief — ${data.brandName} (${data.name})`,
-        html: teamEmailTemplate(data),
+        html: teamEmailTemplate(data, escapeHtml(describeLeadSource(leadSource))),
       })
     } catch (emailErr) {
       console.error('Email send failed (brief saved to Sanity):', emailErr)
@@ -102,7 +106,7 @@ function section(title: string, rows: string) {
     </div>`
 }
 
-function teamEmailTemplate(d: ProductBriefData) {
+function teamEmailTemplate(d: ProductBriefData, leadSource: string) {
   const arr = (v?: string[]) => v?.join(', ') || ''
 
   return `<!DOCTYPE html>
@@ -123,7 +127,8 @@ function teamEmailTemplate(d: ProductBriefData) {
         row('Name', d.name) +
         row('Email', `<a href="mailto:${d.email}" style="color:#10b981;">${d.email}</a>`) +
         row('Phone', d.phone) +
-        row('Address', d.address)
+        row('Address', d.address) +
+        row('Lead Source', leadSource)
       )}
       ${section('Brand & Product',
         row('Brand Name', d.brandName) +

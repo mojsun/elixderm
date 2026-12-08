@@ -4,6 +4,7 @@ import Script from 'next/script';
 import "../globals.css";
 import Footer from "../components/Footer/Footer";
 import NavbarScrollHandler from "../components/NavbarScrollHandler/NavbarScrollHandler";
+import LeadSourceCapture from "../components/LeadSourceCapture/LeadSourceCapture";
 import Navigation from "../components/Navigation";
 import { getMenuProducts, getMenuServices, getMenuWhoWeHelps } from "@/sanity/sanity-utils";
 
@@ -88,6 +89,7 @@ export default async function RootLayout({
           
           <Footer />
           <NavbarScrollHandler />
+          <LeadSourceCapture />
         </div>
 
       </body>

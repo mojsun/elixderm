@@ -1,4 +1,5 @@
 import { defineType } from 'sanity'
+import leadSourceField from './lead-source-field'
 
 export default defineType({
   name: 'homeContact',
@@ -42,6 +43,7 @@ export default defineType({
       },
       initialValue: 'new',
     },
+    leadSourceField,
   ],
   preview: {
     select: {
