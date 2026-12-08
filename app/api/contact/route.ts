@@ -35,11 +35,9 @@ export async function POST(request: NextRequest) {
   try {
     const formData: ContactFormData = await request.json();
 
-    // Validate required fields with TypeScript enforcement
+    // The form asks for these five; the other answers are optional (app/(site)/contact-us/page.tsx).
     const requiredFields: (keyof ContactFormData)[] = [
-      'name', 'email', 'company', 'targetMarket', 'businessStage', 
-      'hasBrand', 'hasBenchmarkProduct', 'productType', 'timeline',
-      'quantity', 'formulation', 'packagingIdeas', 'vision'
+      'name', 'email', 'productType', 'timeline', 'quantity'
     ];
 
     for (const field of requiredFields) {
@@ -367,7 +365,7 @@ export async function POST(request: NextRequest) {
                     </div>
                     <div class="info-item">
                         <span class="info-label">Company:</span>
-                        <span class="info-value">${formData.company}</span>
+                        <span class="info-value">${formData.company || '—'}</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Lead Source:</span>
@@ -381,19 +379,19 @@ export async function POST(request: NextRequest) {
                 <div class="info-grid">
                     <div class="info-item">
                         <span class="info-label">Target Market:</span>
-                        <span class="info-value">${formData.targetMarket}</span>
+                        <span class="info-value">${formData.targetMarket || '—'}</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Business Stage:</span>
-                        <span class="info-value">${formData.businessStage}</span>
+                        <span class="info-value">${formData.businessStage || '—'}</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Has Brand:</span>
-                        <span class="info-value">${formData.hasBrand}</span>
+                        <span class="info-value">${formData.hasBrand || '—'}</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Has Benchmark Product:</span>
-                        <span class="info-value">${formData.hasBenchmarkProduct}</span>
+                        <span class="info-value">${formData.hasBenchmarkProduct || '—'}</span>
                     </div>
                 </div>
             </div>
@@ -415,7 +413,7 @@ export async function POST(request: NextRequest) {
                     </div>
                     <div class="info-item">
                         <span class="info-label">Formulation:</span>
-                        <span class="info-value">${formData.formulation}</span>
+                        <span class="info-value">${formData.formulation || '—'}</span>
                     </div>
                 </div>
             </div>
@@ -424,11 +422,11 @@ export async function POST(request: NextRequest) {
                 <h2 class="section-title">Packaging & Vision</h2>
                 <div class="message-box">
                     <h4 style="margin: 0 0 12px 0; color: #374151; font-size: 16px; font-weight: 600;">Packaging Ideas & Preferences:</h4>
-                    <div class="message-text">${formData.packagingIdeas}</div>
+                    <div class="message-text">${formData.packagingIdeas || '—'}</div>
                 </div>
                 <div class="message-box" style="margin-top: 16px;">
                     <h4 style="margin: 0 0 12px 0; color: #374151; font-size: 16px; font-weight: 600;">Project Vision:</h4>
-                    <div class="message-text">${formData.vision}</div>
+                    <div class="message-text">${formData.vision || '—'}</div>
                 </div>
             </div>
             
@@ -452,7 +450,7 @@ export async function POST(request: NextRequest) {
       const emailResult = await resend.emails.send({
         from: 'Elixderm Contact Form <hello@elixderm.com>',
         to: ['hello@elixderm.com'],
-        subject: `New Manufacturing Inquiry from ${formData.company}`,
+        subject: `New Manufacturing Inquiry from ${formData.company || formData.name}`,
         html: htmlTemplate,
         replyTo: formData.email,
       });

@@ -342,68 +342,12 @@ export default function ContactUs() {
 
                   <div className="form-field">
                     <label htmlFor="name">Name *</label>
-                    <input type="text" id="name" name="name" value={formData.name} onChange={handleInputChange} required />
+                    <input type="text" id="name" name="name" value={formData.name} onChange={handleInputChange} autoComplete="name" required />
                   </div>
 
                   <div className="form-field">
                     <label htmlFor="email">Email *</label>
-                    <input type="email" id="email" name="email" value={formData.email} onChange={handleInputChange} required />
-                  </div>
-
-                  <div className="form-field">
-                    <label htmlFor="company">Company Name *</label>
-                    <input type="text" id="company" name="company" value={formData.company} onChange={handleInputChange} required />
-                  </div>
-
-                  <div className="form-field">
-                    <label htmlFor="targetMarket">What is your target market location? *</label>
-                    <input
-                      type="text" id="targetMarket" name="targetMarket" value={formData.targetMarket}
-                      onChange={handleInputChange}
-                      placeholder="e.g., USA, Arizona • Canada, Ontario • Europe, UK • Asia, Japan • etc."
-                      required
-                    />
-                    <small style={{ color: '#6b7280', fontSize: '0.875rem', marginTop: '0.25rem', display: 'block' }}>
-                      You can specify country, state/province, city, or region
-                    </small>
-                  </div>
-
-                  <div className="form-field">
-                    <label htmlFor="businessStage">What stage is your business currently in? *</label>
-                    <select id="businessStage" name="businessStage" value={formData.businessStage} onChange={handleInputChange} required>
-                      <option value="">Select your business stage</option>
-                      <option value="startup">Startup (Just getting started)</option>
-                      <option value="early-stage">Early Stage (1-2 years, building initial products)</option>
-                      <option value="scaling">Scaling (Growing rapidly, expanding product lines)</option>
-                      <option value="established">Established Brand (3+ years, looking to expand/optimize)</option>
-                      <option value="enterprise">Enterprise (Large company/corporation)</option>
-                      <option value="other">Other</option>
-                    </select>
-                  </div>
-
-                  <div className="form-field">
-                    <label htmlFor="hasBrand">Does your company have a brand? (logo, product name, etc.) *</label>
-                    <select id="hasBrand" name="hasBrand" value={formData.hasBrand} onChange={handleInputChange} required>
-                      <option value="">Please select</option>
-                      <option value="yes-complete">Yes, we have a complete brand identity</option>
-                      <option value="yes-partial">Yes, but it&apos;s still developing</option>
-                      <option value="no-need-help">No, we need help creating one</option>
-                      <option value="no-diy">No, we&apos;ll handle branding ourselves</option>
-                    </select>
-                  </div>
-
-                  <div className="form-field">
-                    <label>Do you have a benchmark product in the market that you want to be similar to? *</label>
-                    <div style={{ display: 'flex', gap: '1rem', marginTop: '0.5rem' }}>
-                      <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
-                        <input type="radio" name="hasBenchmarkProduct" value="yes" checked={formData.hasBenchmarkProduct === 'yes'} onChange={handleInputChange} required />
-                        Yes
-                      </label>
-                      <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
-                        <input type="radio" name="hasBenchmarkProduct" value="no" checked={formData.hasBenchmarkProduct === 'no'} onChange={handleInputChange} required />
-                        No
-                      </label>
-                    </div>
+                    <input type="email" id="email" name="email" value={formData.email} onChange={handleInputChange} autoComplete="email" required />
                   </div>
 
                   <div className="form-field">
@@ -444,35 +388,99 @@ export default function ContactUs() {
                   </div>
 
                   <div className="form-field">
-                    <label htmlFor="formulation">Do you have existing formulations or need custom development? *</label>
-                    <select id="formulation" name="formulation" value={formData.formulation} onChange={handleInputChange} required>
-                      <option value="">Select formulation needs</option>
-                      <option value="existing">Have existing formulas</option>
-                      <option value="custom">Need custom formulation</option>
-                      <option value="modify">Want to modify existing</option>
-                      <option value="not-sure">Not sure</option>
-                    </select>
-                  </div>
-
-                  <div className="form-field">
-                    <label htmlFor="packagingIdeas">Do you have any specific packaging ideas or preferences? *</label>
-                    <textarea
-                      id="packagingIdeas" name="packagingIdeas" value={formData.packagingIdeas}
-                      onChange={handleInputChange}
-                      placeholder="Describe your packaging vision, material preferences, size requirements, design ideas, sustainability goals, etc..."
-                      rows={3} required
-                    />
-                  </div>
-
-                  <div className="form-field">
-                    <label htmlFor="vision">Tell us about your vision: *</label>
+                    <label htmlFor="vision">Tell us about your vision <span className="form-optional-tag">(optional)</span></label>
                     <textarea
                       id="vision" name="vision" value={formData.vision} onChange={handleInputChange}
                       placeholder="Describe your product concept, target market, or specific challenges you're facing..."
-                      maxLength={500} required
+                      maxLength={500}
                     />
                     <div className="char-counter">{formData.vision.length}/500</div>
                   </div>
+
+                  {/* Only the five answers above are needed to start a quote; the rest helps the team
+                      prepare and stays tucked away so the form looks as short as it is. */}
+                  <details className="form-optional">
+                    <summary>
+                      <span>Add more details <small>(optional, helps us prepare your quote)</small></span>
+                    </summary>
+                    <div className="form-optional-fields">
+                      <div className="form-field">
+                        <label htmlFor="company">Company Name</label>
+                        <input type="text" id="company" name="company" value={formData.company} onChange={handleInputChange} autoComplete="organization" />
+                      </div>
+
+                      <div className="form-field">
+                        <label htmlFor="targetMarket">What is your target market location?</label>
+                        <input
+                          type="text" id="targetMarket" name="targetMarket" value={formData.targetMarket}
+                          onChange={handleInputChange}
+                          placeholder="e.g., USA, Arizona • Canada, Ontario • Europe, UK • Asia, Japan • etc."
+                        />
+                        <small style={{ color: '#6b7280', fontSize: '0.875rem', marginTop: '0.25rem', display: 'block' }}>
+                          You can specify country, state/province, city, or region
+                        </small>
+                      </div>
+
+                      <div className="form-field">
+                        <label htmlFor="businessStage">What stage is your business currently in?</label>
+                        <select id="businessStage" name="businessStage" value={formData.businessStage} onChange={handleInputChange}>
+                          <option value="">Select your business stage</option>
+                          <option value="startup">Startup (Just getting started)</option>
+                          <option value="early-stage">Early Stage (1-2 years, building initial products)</option>
+                          <option value="scaling">Scaling (Growing rapidly, expanding product lines)</option>
+                          <option value="established">Established Brand (3+ years, looking to expand/optimize)</option>
+                          <option value="enterprise">Enterprise (Large company/corporation)</option>
+                          <option value="other">Other</option>
+                        </select>
+                      </div>
+
+                      <div className="form-field">
+                        <label htmlFor="hasBrand">Does your company have a brand? (logo, product name, etc.)</label>
+                        <select id="hasBrand" name="hasBrand" value={formData.hasBrand} onChange={handleInputChange}>
+                          <option value="">Please select</option>
+                          <option value="yes-complete">Yes, we have a complete brand identity</option>
+                          <option value="yes-partial">Yes, but it&apos;s still developing</option>
+                          <option value="no-need-help">No, we need help creating one</option>
+                          <option value="no-diy">No, we&apos;ll handle branding ourselves</option>
+                        </select>
+                      </div>
+
+                      <div className="form-field">
+                        <label id="benchmark-label">Do you have a benchmark product in the market that you want to be similar to?</label>
+                        <div role="radiogroup" aria-labelledby="benchmark-label" style={{ display: 'flex', gap: '1rem', marginTop: '0.5rem' }}>
+                          <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+                            <input type="radio" name="hasBenchmarkProduct" value="yes" checked={formData.hasBenchmarkProduct === 'yes'} onChange={handleInputChange} />
+                            Yes
+                          </label>
+                          <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+                            <input type="radio" name="hasBenchmarkProduct" value="no" checked={formData.hasBenchmarkProduct === 'no'} onChange={handleInputChange} />
+                            No
+                          </label>
+                        </div>
+                      </div>
+
+                      <div className="form-field">
+                        <label htmlFor="formulation">Do you have existing formulations or need custom development?</label>
+                        <select id="formulation" name="formulation" value={formData.formulation} onChange={handleInputChange}>
+                          <option value="">Select formulation needs</option>
+                          <option value="existing">Have existing formulas</option>
+                          <option value="custom">Need custom formulation</option>
+                          <option value="modify">Want to modify existing</option>
+                          <option value="not-sure">Not sure</option>
+                        </select>
+                      </div>
+
+                      <div className="form-field">
+                        <label htmlFor="packagingIdeas">Do you have any specific packaging ideas or preferences?</label>
+                        <textarea
+                          id="packagingIdeas" name="packagingIdeas" value={formData.packagingIdeas}
+                          onChange={handleInputChange}
+                          placeholder="Describe your packaging vision, material preferences, size requirements, design ideas, sustainability goals, etc..."
+                          rows={3}
+                        />
+                      </div>
+                    </div>
+                  </details>
 
                   {submitStatus === 'error' && (
                     <div style={{ padding: '1rem', backgroundColor: '#ef4444', color: 'white', borderRadius: '0.5rem', marginBottom: '1rem', textAlign: 'center' }}>

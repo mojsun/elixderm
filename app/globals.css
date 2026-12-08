@@ -2949,6 +2949,59 @@ button:focus:not(:focus-visible),
   margin-top: -0.5rem;
 }
 
+/* The quote form's optional answers: closed by default so the form stays short. */
+.form-optional {
+  border: 2px dashed rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+
+.form-optional > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 600;
+  color: var(--color-dark);
+}
+
+.form-optional > summary::-webkit-details-marker {
+  display: none;
+}
+
+.form-optional > summary::after {
+  content: "+";
+  flex-shrink: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+.form-optional[open] > summary::after {
+  content: "−";
+}
+
+.form-optional > summary small,
+.form-optional-tag {
+  font-weight: 400;
+  color: var(--color-gray);
+}
+
+.form-optional > summary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.form-optional-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
 /* Form Submit Button */
 .form-submit-btn {
   background: var(--gradient-primary);

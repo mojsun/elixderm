@@ -108,7 +108,7 @@ const contact = defineType({
       const date = submittedAt ? new Date(submittedAt).toLocaleDateString() : 'No date';
       const from = source || referrer;
       return {
-        title: `${title} (${subtitle})`,
+        title: subtitle ? `${title} (${subtitle})` : title,
         subtitle: `${email} • ${date}${from ? ` • ${from}` : ''}`,
       };
     },
