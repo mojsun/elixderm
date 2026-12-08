@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 import PageHero from '@/app/components/PageHero/PageHero'
+import { trackEvent } from '@/app/lib/analytics'
+import { getLeadSource, leadSourceLabel } from '@/app/lib/leadSource'
 import styles from './ProductBrief.module.css'
 
 type SubmitState = 'idle' | 'submitting' | 'success' | 'error'
@@ -149,6 +151,8 @@ export default function ProductBriefPage() {
     setSubmitState('submitting')
 
     try {
+      // Where the visitor came from (utm tags or the referring site), kept with the brief.
+      const leadSource = getLeadSource()
       const res = await fetch('/api/product-brief', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -170,10 +174,12 @@ export default function ProductBriefPage() {
           sellingRegionsOther: sellingRegions.includes('Other') ? sellingRegionsOther : undefined,
           productSize, estimatedMsrp, retailChannels,
           additionalNotes,
+          leadSource,
         }),
       })
 
       if (!res.ok) throw new Error('Submission failed')
+      trackEvent('generate_lead', { form_name: 'brief', lead_source: leadSourceLabel(leadSource) })
       setSubmitState('success')
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch {

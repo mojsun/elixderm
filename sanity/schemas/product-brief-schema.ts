@@ -1,4 +1,5 @@
 import { defineType } from 'sanity'
+import leadSourceField from './lead-source-field'
 
 const productBrief = defineType({
   name: 'productBrief',
@@ -193,6 +194,8 @@ const productBrief = defineType({
 
     // Additional
     { name: 'additionalNotes', title: 'Additional Notes', type: 'text' },
+
+    leadSourceField,
   ],
   preview: {
     select: {

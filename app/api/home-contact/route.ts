@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from 'next-sanity';
 import clientConfig from '@/sanity/config/client-config';
+import { cleanLeadSource, describeLeadSource, escapeHtml } from '@/app/lib/leadSource';
 
 console.log('HOME CONTACT: Saving to Sanity CMS AND sending email to hello@elixderm.com');
 
@@ -16,6 +17,8 @@ interface HomeContactFormData {
   name: string;
   email: string;
   projectDescription: string;
+  /** Campaign tags of the visit, sent by the form (app/lib/leadSource.ts). */
+  leadSource?: unknown;
 }
 
 export async function POST(request: NextRequest) {
@@ -36,6 +39,8 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    const leadSource = cleanLeadSource(formData.leadSource);
+
     console.log('Saving home contact form submission to Sanity...');
 
     // Save to Sanity CMS
@@ -46,6 +51,7 @@ export async function POST(request: NextRequest) {
       projectDescription: formData.projectDescription,
       submittedAt: new Date().toISOString(),
       status: 'new',
+      ...(leadSource ? { leadSource } : {}),
     });
 
     console.log('Successfully saved home contact to Sanity with ID:', sanityDoc._id);
@@ -274,6 +280,10 @@ export async function POST(request: NextRequest) {
                                 ${formData.email}
                             </a>
                         </span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Lead Source:</span>
+                        <span class="info-value">${escapeHtml(describeLeadSource(leadSource))}</span>
                     </div>
                 </div>
             </div>

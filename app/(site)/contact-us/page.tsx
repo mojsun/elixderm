@@ -4,6 +4,8 @@ import { useState, useEffect, useRef } from 'react';
 import Breadcrumb from "@/app/components/Breadcrumb/Breadcrumb";
 import PageHero from "@/app/components/PageHero";
 import MochiChat from "@/app/components/MochiChat/MochiChat";
+import { trackEvent } from '@/app/lib/analytics';
+import { getLeadSource, leadSourceLabel } from '@/app/lib/leadSource';
 import styles from './ContactTransition.module.css';
 
 type Phase = 'form' | 'processing' | 'chat';
@@ -92,6 +94,15 @@ export default function ContactUs() {
   const [contactSanityId, setContactSanityId] = useState('');
   const [submittedFormData, setSubmittedFormData] = useState(formData);
 
+  // Counts the people who start the form once per visit to this page, so Analytics can show
+  // what share of them send it (quote_form_start vs generate_lead).
+  const formStartedRef = useRef(false);
+  const handleFormStart = () => {
+    if (formStartedRef.current) return;
+    formStartedRef.current = true;
+    trackEvent('quote_form_start', { form_name: 'quote' });
+  };
+
   // Scroll to top when leaving the form phase
   useEffect(() => {
     if (phase !== 'form') {
@@ -145,14 +156,17 @@ export default function ContactUs() {
     setSubmitStatus('idle');
 
     try {
+      // Where the visitor came from (such as the Instagram reels' utm tags), kept with the lead.
+      const leadSource = getLeadSource();
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, leadSource }),
       });
 
       if (response.ok) {
         const result = await response.json();
+        trackEvent('generate_lead', { form_name: 'quote', lead_source: leadSourceLabel(leadSource) });
         setSubmittedFormData({ ...formData });
         setContactSanityId(result.sanityId ?? '');
         setPhase('processing');
@@ -320,7 +334,7 @@ export default function ContactUs() {
               </div>
 
               <div className="contact-form-area">
-                <form className="contact-form-main" onSubmit={handleSubmit}>
+                <form className="contact-form-main" onSubmit={handleSubmit} onFocus={handleFormStart}>
                   <div className="form-heading">
                     <h2>Tell Us About Your Project</h2>
                     <p>We respond to all qualified inquiries within 2-3 business days</p>

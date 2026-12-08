@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import AutoplayVideo from "../AutoplayVideo/AutoplayVideo";
+import { trackEvent } from "@/app/lib/analytics";
+import { getLeadSource, leadSourceLabel } from "@/app/lib/leadSource";
 
 const ContactSection: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -30,17 +32,20 @@ const ContactSection: React.FC = () => {
     setSubmitStatus('');
 
     try {
+      // Where the visitor came from (utm tags or the referring site), kept with the lead.
+      const leadSource = getLeadSource();
       const response = await fetch('/api/home-contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, leadSource }),
       });
 
       const result = await response.json();
 
       if (response.ok) {
+        trackEvent('generate_lead', { form_name: 'quick', lead_source: leadSourceLabel(leadSource) });
         setSubmitStatus('success');
         setSubmitMessage(result.message || 'Your project inquiry has been submitted successfully!');
         
