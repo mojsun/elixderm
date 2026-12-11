@@ -7,14 +7,14 @@ import ProductGrid from './components/ProductGrid'
 
 export const metadata: Metadata = {
   title: 'Private Label Products - Custom Beauty Manufacturing',
-  description: 'Discover our range of private label beauty products. Custom formulations, no MOQ requirements, and fast turnarounds for your brand.',
+  description: 'Discover our range of private label beauty products. Custom formulations, production sized to your launch, and fast turnarounds for your brand.',
   robots: {
     index: true,
     follow: true,
   },
   openGraph: {
     title: 'Private Label Products - Custom Beauty Manufacturing',
-    description: 'Discover our range of private label beauty products. Custom formulations, no MOQ requirements, and fast turnarounds for your brand.',
+    description: 'Discover our range of private label beauty products. Custom formulations, production sized to your launch, and fast turnarounds for your brand.',
     url: `${process.env.NEXT_PUBLIC_BASE_URL || 'https://www.elixderm.com'}/products`,
     siteName: 'Elixderm',
     type: 'website',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Private Label Products - Custom Beauty Manufacturing',
-    description: 'Discover our range of private label beauty products. Custom formulations, no MOQ requirements, and fast turnarounds for your brand.',
+    description: 'Discover our range of private label beauty products. Custom formulations, production sized to your launch, and fast turnarounds for your brand.',
   },
   alternates: {
     canonical: `${process.env.NEXT_PUBLIC_BASE_URL || 'https://www.elixderm.com'}/products`,

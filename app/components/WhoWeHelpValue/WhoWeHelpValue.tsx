@@ -24,8 +24,8 @@ export default function WhoWeHelpValue({ whoWeHelp }: WhoWeHelpValueProps) {
       },
       {
         url: "https://cdn.sanity.io/images/7v67lu84/production/4f947cd3e5e6a597f7297428719be74d5be0e362-150x150.png", 
-        alt: "No MOQ Requirement Icon",
-        heading: "NO MOQ Requirement"
+        alt: "Batches Sized to Your Launch Icon",
+        heading: "Batches Sized to Your Launch"
       },
       {
         url: "https://cdn.sanity.io/images/7v67lu84/production/d159230d702e6c8b5c4c700e3be48f2b306478e0-200x200.png",

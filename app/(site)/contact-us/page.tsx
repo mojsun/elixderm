@@ -322,7 +322,7 @@ export default function ContactUs() {
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"></path>
                     </svg>
-                    <span>Flexible MOQs from 25 Units</span>
+                    <span>Production Sized to Your Launch</span>
                   </div>
                   <div className="highlight-item">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -379,10 +379,9 @@ export default function ContactUs() {
                     <label htmlFor="quantity">What&apos;s your estimated initial order quantity? *</label>
                     <select id="quantity" name="quantity" value={formData.quantity} onChange={handleInputChange} required>
                       <option value="">Select quantity range</option>
-                      <option value="25-100">25-100 units</option>
-                      <option value="100-500">100-500 units</option>
-                      <option value="500-1000">500-1000 units</option>
-                      <option value="1000-plus">1000+ units</option>
+                      <option value="first-run">First production run</option>
+                      <option value="ongoing">Ongoing production for an existing line</option>
+                      <option value="large-scale">Large-scale or multi-product production</option>
                       <option value="need-guidance">Need guidance</option>
                     </select>
                   </div>

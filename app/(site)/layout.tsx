@@ -39,7 +39,7 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title: "Elixderm - Boutique Beauty Manufacturing",
-  description: "Best Professional beauty manufacturing for indie brands. Low MOQs, transparent pricing, and flexible production.",
+  description: "Best Professional beauty manufacturing for indie brands. Production sized to your launch, transparent pricing, and room to scale.",
 };
 
 export const viewport: Viewport = {

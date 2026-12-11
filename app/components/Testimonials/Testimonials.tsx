@@ -15,7 +15,7 @@ const personas: Record<
 > = {
   influencer: {
     quote:
-      "Working with Elixderm made launching my skincare line actually doable. The low MOQs let me test products without breaking the bank, and their team answered every newbie question I had.",
+      "Working with Elixderm made launching my skincare line actually doable. They sized the first production run to my launch plan, and their team answered every newbie question I had.",
     avatar: "BI",
     title: "Beauty Influencer, 500K followers",
     stats: [
@@ -35,7 +35,7 @@ const personas: Record<
   },
   "amazon-seller": {
     quote:
-      "As an Amazon seller, the low MOQs were crucial for testing new products. Their launch support and knowledge of Amazon requirements helped streamline the process and improve our rankings.",
+      "As an Amazon seller, production sized to our launch plan was crucial for new products. Their launch support and knowledge of Amazon requirements helped streamline the process and improve our rankings.",
     avatar: "AS",
     title: "Amazon FBA Seller, Beauty Category",
     stats: [

@@ -12,8 +12,8 @@ export default function WhyElixderm(): React.JSX.Element {
           inventory
         </span>
       ),
-      title: "MOQs starting at 25 units", 
-      description: "Perfect for testing markets and scaling gradually"
+      title: "Batches sized to your launch",
+      description: "Production planned around your sales, from launch to scale"
     },
     {
       icon: (
