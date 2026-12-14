@@ -1,7 +1,7 @@
 import { at, defineMigration, set } from "sanity/migrate";
 
 /**
- * Removes order-size numbers and "No MOQ" / "low MOQ" wording from product, service and
+ * Removes order-size numbers, "No MOQ" / "low MOQ" and "small batch" / "start small" wording from product, service and
  * Who We Help pages: each changed field says production is sized to the launch, with no number.
  * A field is changed only if it still holds the old text.
  *
@@ -11,6 +11,26 @@ import { at, defineMigration, set } from "sanity/migrate";
 type Change = { path: (string | { _key: string })[]; old: string; new: string };
 const CHANGES: Record<string, Change[]> = {
   "053cb12a-af23-4552-9933-122d6ea601a8": [
+    {
+      "path": [
+        "value",
+        "images",
+        {
+          "_key": "7bf976daa4da"
+        },
+        "heading"
+      ],
+      "old": "Small-Batch, Low-Risk Orders",
+      "new": "Production Sized to Your Line"
+    },
+    {
+      "path": [
+        "features",
+        "subheading"
+      ],
+      "old": "Description: Beyond our featured items, we also craft organic facial cleansers, moisturizers, toners, and botanical serums such as bakuchiol or vitamin C. Whatever your organic skincare shop needs, we can formulate and deliver it in small batches.",
+      "new": "Description: Beyond our featured items, we also craft organic facial cleansers, moisturizers, toners, and botanical serums such as bakuchiol or vitamin C. Whatever your organic skincare shop needs, we can formulate and deliver it at the volume your line calls for."
+    },
     {
       "path": [
         "seo",
@@ -117,6 +137,30 @@ const CHANGES: Record<string, Change[]> = {
     }
   ],
   "1ed61333-d837-46e6-8a27-8e2accb5f35c": [
+    {
+      "path": [
+        "faq",
+        "items",
+        {
+          "_key": "630bf6c4ce33"
+        },
+        "question"
+      ],
+      "old": " Can you accommodate small batch orders for specialty soap bars?",
+      "new": "Can you produce specialty soap bars at the volume my line needs?"
+    },
+    {
+      "path": [
+        "faq",
+        "items",
+        {
+          "_key": "630bf6c4ce33"
+        },
+        "answer"
+      ],
+      "old": "Yes, we can accommodate small batch orders, ensuring that businesses of all sizes have access to our specialty soaps, like charcoal soap wholesale and turmeric soap wholesale. This flexibility allows you to test the market with limited risk and scale your orders according to demand. Our goal is to support your growth, whether you're starting with a niche product or expanding an established line.",
+      "new": "Yes, we plan each production run around your sales, ensuring businesses have access to our specialty soaps, like charcoal soap wholesale and turmeric soap wholesale. Your orders scale with demand, whether you're starting with a niche product or expanding an established line."
+    },
     {
       "path": [
         "seo",
@@ -274,6 +318,18 @@ const CHANGES: Record<string, Change[]> = {
         "faq",
         "items",
         {
+          "_key": "0ea69e061ede"
+        },
+        "answer"
+      ],
+      "old": "Absolutely. Private label manufacturing is designed to grow with your business. Distributors may start with small batches for testing and scale up to thousands of units across multiple categories, ensuring supply keeps pace with client demand without added infrastructure costs.",
+      "new": "Absolutely. Private label manufacturing is designed to grow with your business. Distributors can scale up to thousands of units across multiple categories, ensuring supply keeps pace with client demand without added infrastructure costs."
+    },
+    {
+      "path": [
+        "faq",
+        "items",
+        {
           "_key": "1aa39973b79f"
         },
         "answer"
@@ -311,6 +367,14 @@ const CHANGES: Record<string, Change[]> = {
   "a9118ca0-382d-41c5-a54c-7154f2176e33": [
     {
       "path": [
+        "value",
+        "description"
+      ],
+      "old": "Adding your own grooming products is a proven way to stand out. Start small, scale with demand, and deliver formulas that reflect your brand’s standards.",
+      "new": "Adding your own grooming products is a proven way to stand out. Scale with demand, and deliver formulas that reflect your brand’s standards."
+    },
+    {
+      "path": [
         "faq",
         "items",
         {
@@ -343,6 +407,42 @@ const CHANGES: Record<string, Change[]> = {
     }
   ],
   "daad1ff4-1f4e-4573-b8a9-0983607848f3": [
+    {
+      "path": [
+        "specialties",
+        "items",
+        {
+          "_key": "9433af88352c"
+        },
+        "description"
+      ],
+      "old": "We specialize in transitioning your cosmetic products from small-batch to large-scale manufacturing. Leveraging our state-of-the-art facilities and expertise in production planning and quality control, we facilitate a seamless and effective scale-up process.",
+      "new": "We specialize in taking your cosmetic products to large-scale manufacturing. Leveraging our state-of-the-art facilities and expertise in production planning and quality control, we facilitate a seamless and effective scale-up process."
+    },
+    {
+      "path": [
+        "featuresOverview",
+        "items",
+        {
+          "_key": "ccdf6ad8c21e"
+        },
+        "description"
+      ],
+      "old": "From small-batch to mass production.",
+      "new": "From your current run to mass production."
+    },
+    {
+      "path": [
+        "faq",
+        "items",
+        {
+          "_key": "a920abb0b5c7"
+        },
+        "answer"
+      ],
+      "old": "Our scale-up production service focuses on transitioning your product from small-batch production to large-scale cosmetic manufacturing. With our expertise in production planning, resource allocation, and quality control, we ensure a smooth and seamless scaling process.",
+      "new": "Our scale-up production service takes your product from its current production to large-scale cosmetic manufacturing. With our expertise in production planning, resource allocation, and quality control, we ensure a smooth and seamless scaling process."
+    },
     {
       "path": [
         "featuresOverview",
