@@ -71,7 +71,7 @@ function getStarterQuestions(productType?: string): string[] {
       return [
         'What specialty products can you manufacture?',
         'What are the regulatory requirements?',
-        'Can you do small batch runs for testing?',
+        'Can you scale production as we grow?',
         'How does custom formulation work?',
       ]
     case 'multiple':

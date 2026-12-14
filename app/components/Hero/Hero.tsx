@@ -69,7 +69,7 @@ const HeroSection: React.FC = () => {
                fontWeight: '500',
                textAlign: 'center'
              }}>
-            Boutique manufacturing for indie beauty brands. Low MOQs, transparent pricing, and flexible production.
+            Boutique manufacturing for indie beauty brands. Small first batches, transparent pricing, and room to scale.
           </p>
 
           <div className="hero-cta opacity-0 transform translate-y-[30px] animate-cta-reveal">
