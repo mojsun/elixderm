@@ -1,7 +1,7 @@
 import { at, defineMigration, set } from "sanity/migrate";
 
 /**
- * Removes order-size numbers and "No MOQ" / "low MOQ" wording from product, service and
+ * Removes order-size numbers and "No MOQ" / "low MOQ" wording (keeping "small first batch" and "start small") from product, service and
  * Who We Help pages: each changed field says production is sized to the launch, with no number.
  * A field is changed only if it still holds the old text.
  *
@@ -49,7 +49,7 @@ const CHANGES: Record<string, Change[]> = {
         "answer"
       ],
       "old": "No, we take pride in our flexibility with no minimum order quantity (MOQ) requirement. This approach sets us apart, allowing businesses to start small and scale as needed in the realm of men's hair product manufacturing.",
-      "new": "Batch sizes depend on the product, formula and packaging. We size your first production run to your launch plan, confirm it in your quote, and scale with your sales."
+      "new": "Batch sizes depend on the product, formula and packaging. We start with a small first batch sized to your launch, confirm it in your quote, and scale as needed in the realm of men's hair product manufacturing."
     },
     {
       "path": [
@@ -85,7 +85,7 @@ const CHANGES: Record<string, Change[]> = {
         "answer"
       ],
       "old": "We pride ourselves on having NO MOQ requirements, making it easier for you to start your own shampoo brand. This feature makes us ideal for both small startups and established brands looking to expand their product range.",
-      "new": "Batch sizes depend on the product, formula and packaging. We size your first production run to your launch plan, confirm it in your quote, and scale with your sales."
+      "new": "We start with a small first batch, making it easier for you to start your own shampoo brand. This makes us ideal for both small startups and established brands looking to expand their product range."
     },
     {
       "path": [
@@ -131,7 +131,7 @@ const CHANGES: Record<string, Change[]> = {
         "description"
       ],
       "old": "Partner with us for a customized approach to your soap line, featuring bulk natural soap bars and organic options with a focus on sustainability. From eco-friendly packaging to ethically sourced ingredients, we're committed to green practices. Take advantage of our low MOQ and small-run production, perfect for businesses seeking flexibility without compromising on quality.",
-      "new": "Partner with us for a customized approach to your soap line, featuring bulk natural soap bars and organic options with a focus on sustainability. From eco-friendly packaging to ethically sourced ingredients, we're committed to green practices. We size each production run to your launch and scale it with your sales, without compromising on quality."
+      "new": "Partner with us for a customized approach to your soap line, featuring bulk natural soap bars and organic options with a focus on sustainability. From eco-friendly packaging to ethically sourced ingredients, we're committed to green practices. Start with a small first batch and scale with your sales, without compromising on quality."
     }
   ],
   "1fdb0db6-3ed3-4e08-b690-e87fa71dde17": [
@@ -179,7 +179,7 @@ const CHANGES: Record<string, Change[]> = {
         "answer"
       ],
       "old": "Yes. With low minimum order quantities, even small studios can launch branded aftercare without heavy investment. You can start with core products like tattoo balm or butter, test them with clients, and reorder as demand grows.",
-      "new": "Yes. We size your first production run to your studio's launch plan. You can start with core products like tattoo balm or butter, offer them to clients, and reorder as demand grows."
+      "new": "Yes. Even small studios can launch branded aftercare with a small first batch, without heavy investment. You can start with core products like tattoo balm or butter, test them with clients, and reorder as demand grows."
     }
   ],
   "464a398c-ddc0-4775-aec1-22d0d5fd5b49": [
@@ -257,7 +257,7 @@ const CHANGES: Record<string, Change[]> = {
         "answer"
       ],
       "old": "Absolutely, we specialize in offering scalable solutions, including skincare packaging for small businesses. Our NO MOQ requirement allows for smaller orders, ensuring that even startups can benefit from high-quality, customized packaging options.",
-      "new": "Absolutely, we specialize in offering scalable solutions, including skincare packaging for growing businesses. We size each packaging run to your launch plan and scale it with your sales."
+      "new": "Absolutely, we specialize in offering scalable solutions, including skincare packaging for small businesses. Start with a small first run, so even startups can benefit from high-quality, customized packaging options, and scale it with your sales."
     },
     {
       "path": [
@@ -319,7 +319,7 @@ const CHANGES: Record<string, Change[]> = {
         "answer"
       ],
       "old": "Yes, you don’t need thousands of units to begin. Low minimum order quantities make it possible to launch beard oils, hair styling products, or men’s skincare with a small batch and expand as demand grows.",
-      "new": "Yes. We size your first production run to your launch plan, so you can launch beard oils, hair styling products, or men’s skincare and expand as demand grows."
+      "new": "Yes, you don’t need thousands of units to begin. You can launch beard oils, hair styling products, or men’s skincare with a small batch and expand as demand grows."
     },
     {
       "path": [
@@ -375,7 +375,7 @@ const CHANGES: Record<string, Change[]> = {
         "answer"
       ],
       "old": "We support boutique runs with low MOQs so single-location groomers or indie pet shops can test demand without heavy inventory risk. Start lean, then scale SKUs as sales prove out.",
-      "new": "We size each production run to your shop's sales plan and confirm it in your quote, then scale SKUs as sales prove out."
+      "new": "We support boutique runs so single-location groomers or indie pet shops can test demand without heavy inventory risk. Start lean, then scale SKUs as sales prove out."
     },
     {
       "path": [
@@ -387,7 +387,7 @@ const CHANGES: Record<string, Change[]> = {
         "question"
       ],
       "old": "What are your MOQs and how “small” can I start a private label pet product line?",
-      "new": "How are batch sizes set for a private label pet product line?"
+      "new": "How small can I start a private label pet product line?"
     },
     {
       "path": [

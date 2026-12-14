@@ -12,8 +12,8 @@ export default function WhyElixderm(): React.JSX.Element {
           inventory
         </span>
       ),
-      title: "Batches sized to your launch",
-      description: "Production planned around your sales, from launch to scale"
+      title: "Small first batches",
+      description: "Start small, then scale production with your sales"
     },
     {
       icon: (
