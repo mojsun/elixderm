@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from 'next-sanity';
 import clientConfig from '@/sanity/config/client-config';
+import { privateLeadId } from '@/app/lib/privateLeadId';
 import { cleanLeadSource, describeLeadSource, escapeHtml } from '@/app/lib/leadSource';
 
 console.log('SANITY + EMAIL: Saving to Sanity CMS AND sending email to hello@elixderm.com');
@@ -55,6 +56,7 @@ export async function POST(request: NextRequest) {
 
     // Save to Sanity CMS
     const sanityDoc = await sanityClient.create({
+      _id: privateLeadId(),
       _type: 'contact',
       name: formData.name,
       email: formData.email,
