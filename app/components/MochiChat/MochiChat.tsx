@@ -296,7 +296,9 @@ export default function MochiChat({ formContext, contactId, onClose, initialGree
         })
 
         const data = await res.json()
-        const replyText = data.reply ?? 'Sorry, I had trouble with that. Could you rephrase?'
+        // A refused message (too many, or too long) comes back with the reason
+        const refused = res.status === 429 || res.status === 413 ? data.error : undefined
+        const replyText = data.reply ?? refused ?? 'Sorry, I had trouble with that. Could you rephrase?'
 
         const mochiMsg: MochiMessage = {
           id: makeId(),

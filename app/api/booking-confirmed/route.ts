@@ -1,6 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from 'next-sanity'
 import clientConfig from '@/sanity/config/client-config'
+import { escapeHtml } from '@/app/lib/leadSource'
+import { createRateLimiter, isPlainObject, readJsonCapped } from '@/app/lib/requestGuards'
+
+// Real bookings arrive one or two at a time, so a burst is not a booking
+const rateLimit = createRateLimiter(20, 10 * 60 * 1000)
+
+const oneLine = (value: unknown, maxLength: number) =>
+  typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, maxLength) : ''
 
 const sanityClient = createClient({
   ...clientConfig,
@@ -19,20 +27,30 @@ interface BookingPayload {
 
 export async function POST(request: NextRequest) {
   try {
-    const body: BookingPayload = await request.json()
-    const { guestName, guestEmail, eventTitle, eventStart, meetLink, secret } = body
+    const read = await readJsonCapped(request, 16 * 1024)
+    if (!read.ok || !isPlainObject(read.body)) {
+      return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
+    }
+    const { eventStart, meetLink, secret, ...rest } = read.body as Partial<BookingPayload>
 
     // Verify shared secret
-    if (secret !== process.env.BOOKING_WEBHOOK_SECRET) {
+    const expected = process.env.BOOKING_WEBHOOK_SECRET
+    if (!expected || secret !== expected) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
-
-    if (!guestEmail) {
-      return NextResponse.json({ error: 'Missing guestEmail' }, { status: 400 })
+    if (!rateLimit('bookings').allowed) {
+      return NextResponse.json({ error: 'Too many bookings at once' }, { status: 429 })
     }
 
+    const guestEmail = oneLine(rest.guestEmail, 254)
+    if (!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(guestEmail)) {
+      return NextResponse.json({ error: 'Missing or invalid guestEmail' }, { status: 400 })
+    }
+    const guestName = oneLine(rest.guestName, 100) || guestEmail
+    const eventTitle = oneLine(rest.eventTitle, 150) || 'Discovery Call'
+
     const confirmedAt = new Date().toISOString()
-    const eventDate = new Date(eventStart).toLocaleString('en-US', {
+    const eventDate = new Date(eventStart ?? '').toLocaleString('en-US', {
       weekday: 'long',
       year: 'numeric',
       month: 'long',
@@ -129,10 +147,10 @@ function userEmailTemplate(firstName: string, eventDate: string, eventTitle: str
       <p>Your call is confirmed</p>
     </div>
     <div class="body">
-      <p>Hi ${firstName},</p>
+      <p>Hi ${escapeHtml(firstName)},</p>
       <p>Your Discovery Call with the Elixderm team is confirmed. We're looking forward to learning more about your project and exploring how we can help bring your product to life.</p>
       <div class="callout">
-        <strong>${eventTitle}</strong>
+        <strong>${escapeHtml(eventTitle)}</strong>
         <p>${eventDate}</p>
       </div>
       <p>You'll receive a Google Calendar invite with the Google Meet link to join the call.</p>
@@ -175,7 +193,7 @@ function teamEmailTemplate(
   contact: { name?: string; company?: string } | null
 ) {
   const companyLine = contact?.company
-    ? `<p style="margin:6px 0;color:#374151;font-size:14px;"><strong>Company:</strong> ${contact.company}</p>`
+    ? `<p style="margin:6px 0;color:#374151;font-size:14px;"><strong>Company:</strong> ${escapeHtml(contact.company)}</p>`
     : ''
   const sanityNote = contact
     ? `<p style="margin:16px 0 0;font-size:13px;color:#6b7280;">✅ Matched to a contact record in Sanity CMS.</p>`
@@ -211,12 +229,12 @@ function teamEmailTemplate(
     </div>
     <div class="body">
       <div class="card">
-        <p><strong>Name:</strong> ${guestName}</p>
-        <p><strong>Email:</strong> <a href="mailto:${guestEmail}" style="color:#10b981;">${guestEmail}</a></p>
+        <p><strong>Name:</strong> ${escapeHtml(guestName)}</p>
+        <p><strong>Email:</strong> <a href="mailto:${escapeHtml(guestEmail)}" style="color:#10b981;">${escapeHtml(guestEmail)}</a></p>
         ${companyLine}
       </div>
       <div class="callout">
-        <strong>${eventTitle}</strong>
+        <strong>${escapeHtml(eventTitle)}</strong>
         <p>${eventDate}</p>
       </div>
       ${sanityNote}
