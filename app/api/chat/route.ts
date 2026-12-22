@@ -2,6 +2,16 @@ import { NextRequest, NextResponse } from 'next/server'
 import OpenAI from 'openai'
 import { getChatbotFAQs } from '@/sanity/sanity-utils'
 import { buildChatbotSystemPrompt, ChatFormContext } from '@/app/lib/chatbot-system-prompt'
+import { areMessages, clientIp, createRateLimiter, isPlainObject, readJsonCapped, recentMessages } from '@/app/lib/requestGuards'
+
+// Best-effort on serverless: each instance counts on its own (see requestGuards)
+const rateLimit = createRateLimiter(30, 10 * 60 * 1000)
+
+// The whole conversation arrives with every turn. A long chat or a pasted brief is never refused:
+// the model gets the latest messages that fit in MAX_MODEL_CHARS.
+const MAX_BODY_BYTES = 200 * 1024
+const MAX_MESSAGES = 50
+const MAX_MODEL_CHARS = 40_000
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
@@ -20,9 +30,36 @@ interface ChatRequestBody {
 }
 
 export async function POST(request: NextRequest) {
+  const { allowed, retryAfter } = rateLimit(clientIp(request.headers))
+  if (!allowed) {
+    return NextResponse.json(
+      { error: 'You are sending messages faster than I can answer. Please try again in a few minutes, or email hello@elixderm.com.' },
+      { status: 429, headers: { 'Retry-After': String(retryAfter) } }
+    )
+  }
+
   try {
-    const body: ChatRequestBody = await request.json()
-    const { messages, formContext, generateGreeting, generateCTA } = body
+    const read = await readJsonCapped(request, MAX_BODY_BYTES)
+    if (!read.ok) {
+      return NextResponse.json(
+        { error: read.status === 413 ? 'This conversation is too long. Please start a new chat.' : 'Invalid request.' },
+        { status: read.status }
+      )
+    }
+    if (!isPlainObject(read.body)) {
+      return NextResponse.json({ error: 'Invalid request.' }, { status: 400 })
+    }
+    const body = read.body as ChatRequestBody
+    const { formContext, generateGreeting, generateCTA } = body
+
+    // Applies to every kind of request, since each one sends the messages to the model
+    if (body.messages !== undefined && !areMessages(body.messages, ['user', 'assistant'], Infinity, Infinity)) {
+      return NextResponse.json(
+        { error: 'Each message must have a role of "user" or "assistant" and a string content.' },
+        { status: 400 }
+      )
+    }
+    const messages = body.messages && recentMessages(body.messages, MAX_MESSAGES, MAX_MODEL_CHARS)
 
     const faqs = await getChatbotFAQs()
     const systemPrompt = buildChatbotSystemPrompt(faqs, formContext ?? {})
@@ -84,15 +121,6 @@ export async function POST(request: NextRequest) {
         { error: 'messages array is required and must not be empty.' },
         { status: 400 }
       )
-    }
-
-    for (const msg of messages) {
-      if (!['user', 'assistant'].includes(msg.role) || typeof msg.content !== 'string') {
-        return NextResponse.json(
-          { error: 'Each message must have a role of "user" or "assistant" and a string content.' },
-          { status: 400 }
-        )
-      }
     }
 
     const completion = await openai.chat.completions.create({
