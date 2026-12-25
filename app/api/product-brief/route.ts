@@ -3,6 +3,7 @@ import { createClient } from 'next-sanity'
 import clientConfig from '@/sanity/config/client-config'
 import { privateLeadId } from '@/app/lib/privateLeadId'
 import { cleanLeadSource, describeLeadSource, escapeHtml } from '@/app/lib/leadSource'
+import { cleanProductBrief, type ProductBriefData } from '@/app/lib/productBrief'
 
 const sanityClient = createClient({
   ...clientConfig,
@@ -10,61 +11,27 @@ const sanityClient = createClient({
   token: process.env.SANITY_WRITE_TOKEN,
 })
 
-interface ProductBriefData {
-  name: string
-  phone?: string
-  email: string
-  address?: string
-  brandName: string
-  productName: string
-  formulationType?: string
-  packagingType?: string
-  productCategory?: string
-  productDescription?: string
-  textureAppearance?: string
-  skinFeel?: string
-  customerGeneration?: string
-  targetAudience?: string[]
-  customerNotes?: string
-  productAttributes?: string[]
-  skinTypes?: string[]
-  hasColor?: boolean
-  colorDescription?: string
-  scentPreference?: string
-  scentDescription?: string
-  benchmarkProducts?: string
-  ingredientOrigin?: string
-  ingredientsExclude?: string
-  ingredientsInclude?: string
-  certifications?: string[]
-  certificationsOther?: string
-  sellingRegions?: string[]
-  sellingRegionsOther?: string
-  productSize?: string
-  estimatedMsrp?: string
-  retailChannels?: string[]
-  additionalNotes?: string
-}
-
 export async function POST(request: NextRequest) {
   try {
-    // The campaign tags of the visit are checked here rather than saved as sent.
-    const { leadSource: sentSource, ...data }: ProductBriefData & { leadSource?: unknown } = await request.json()
-    const leadSource = cleanLeadSource(sentSource)
+    // The brief and the campaign tags of the visit are checked here rather than saved as sent.
+    const sent: unknown = await request.json()
+    const brief = cleanProductBrief(sent)
+    const leadSource = cleanLeadSource((sent as { leadSource?: unknown } | null)?.leadSource)
 
-    if (!data.name || !data.email || !data.brandName || !data.productName) {
+    if (!brief.name || !brief.email || !brief.brandName || !brief.productName) {
       return NextResponse.json(
         { error: 'Missing required fields: name, email, brandName, productName' },
         { status: 400 }
       )
     }
+    const data = brief as ProductBriefData
 
     const doc = await sanityClient.create({
+      ...data,
+      ...(leadSource ? { leadSource } : {}),
       _id: privateLeadId(),
       _type: 'productBrief',
       submittedAt: new Date().toISOString(),
-      ...data,
-      ...(leadSource ? { leadSource } : {}),
     })
 
     // Send notification email to team
