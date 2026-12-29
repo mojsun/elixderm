@@ -12,6 +12,7 @@ const CATEGORIES = [
   { label: 'Hair Care', value: 'hair-care' },
   { label: 'Skin Care', value: 'skin-care' },
   { label: 'Body Care', value: 'body-care' },
+  { label: 'Pet Grooming', value: 'pet-grooming' },
   { label: 'Specialized Products', value: 'specialized' },
   { label: 'Multiple Categories', value: 'multiple' },
 ]
