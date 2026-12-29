@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { serverClient } from '@/sanity/config/server-client'
+import { ANSWER_PAGE_LIST } from '@/app/lib/answerPages'
 
 // Rebuild the sitemap in the background at most once a minute, so pages added in Sanity are
 // listed without a redeploy. Without it, the page list cached by an earlier build never changes.
@@ -91,6 +92,18 @@ export async function GET() {
         url: '/contact-us', 
         changeFreq: 'monthly' as const, 
         priority: 0.9,
+        lastModified: new Date().toISOString()
+      },
+      ...ANSWER_PAGE_LIST.map((page) => ({
+        url: `/${page.slug}`,
+        changeFreq: 'monthly' as const,
+        priority: 0.8,
+        lastModified: new Date().toISOString()
+      })),
+      { 
+        url: '/privacy-policy', 
+        changeFreq: 'yearly' as const, 
+        priority: 0.3,
         lastModified: new Date().toISOString()
       },
       { 

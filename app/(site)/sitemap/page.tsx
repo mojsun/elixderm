@@ -8,6 +8,7 @@ import { Product } from "@/types/Product";
 import { Project } from "@/types/project";
 import { Service } from "@/types/Service";
 import { WhoWeHelp } from "@/types/WhoWeHelp";
+import { ANSWER_PAGE_LIST } from "@/app/lib/answerPages";
 
 type Page = {
   _id: string;
@@ -77,6 +78,36 @@ export default async function Sitemap() {
               <Link href="/contact-us" className="block text-emerald-600 hover:text-emerald-700 text-lg">
                 Contact Us
               </Link>
+              <Link href="/privacy-policy" className="block text-emerald-600 hover:text-emerald-700 text-lg">
+                Privacy
+              </Link>
+            </div>
+          </div>
+
+          {/* Answer Pages Section */}
+          <div className="mb-16">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              Made for Your Brand
+            </h2>
+            <p className="text-gray-600 mb-8">
+              What we can make under your name, and how a project runs.
+            </p>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6 md:gap-y-4">
+              {ANSWER_PAGE_LIST.map((page) => (
+                <Link 
+                  key={page.slug}
+                  href={`/${page.slug}`} 
+                  className="flex items-start text-emerald-600 hover:text-emerald-700 text-lg group"
+                >
+                  <span className="text-emerald-500 mr-3 mt-1 text-sm group-hover:text-emerald-600 transition-colors">
+                    •
+                  </span>
+                  <span className="flex-1">
+                    {page.name}
+                  </span>
+                </Link>
+              ))}
             </div>
           </div>
 

@@ -32,11 +32,13 @@ The footer contains two main sections:
 
 ### 1. **Main Content Area**
 - **Company Section**: About link and physical address
+- **What We Do Section**: Services, products and Who We Help links
+- **Made For Your Brand Section**: Links to the four answer pages (`app/lib/answerPages.ts`)
 - **Connect Section**: Contact page and email links
 
 ### 2. **Bottom Section**
 - **Brand Logo**: Elixderm with gradient text effect
-- **Legal Information**: Copyright and sitemap link
+- **Legal Information**: Copyright, privacy and sitemap links
 
 ## Design System
 
@@ -52,8 +54,8 @@ The footer contains two main sections:
 - **Body**: Light gray with good contrast
 
 ### **Layout**
-- **Desktop**: 2-column grid layout
-- **Tablet**: Maintains 2-column with adjusted spacing
+- **Desktop**: 4-column grid layout
+- **Tablet**: 2-column grid with adjusted spacing
 - **Mobile**: Single column, stacked layout
 
 ## Safari iPhone Fix
@@ -75,12 +77,12 @@ background: linear-gradient(135deg, #1f2937 0%, #2d3748 50%, #4a5568 100%);
 ## Responsive Behavior
 
 ### **Desktop (1024px+)**
-- Two-column grid layout
+- Four-column grid layout
 - Full padding and spacing
 - Horizontal legal links
 
 ### **Tablet (768px-1024px)**  
-- Maintained 2-column grid
+- 2-column grid
 - Reduced spacing
 - Slightly smaller elements
 
