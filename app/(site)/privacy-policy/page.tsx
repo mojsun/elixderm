@@ -30,7 +30,7 @@ function PrivacyOfficer() {
 export default function PrivacyPage() {
   return (
     <TextPage name="Privacy" title="Privacy at Elixderm">
-      <p>Last updated: January 2027</p>
+      <p>Last updated: December 2026</p>
 
       <h2>Who we are</h2>
       <p>
