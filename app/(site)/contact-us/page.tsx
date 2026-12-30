@@ -357,6 +357,7 @@ export default function ContactUs() {
                       <option value="hair-care">Hair Care</option>
                       <option value="skin-care">Skin Care</option>
                       <option value="body-care">Body Care</option>
+                      <option value="pet-grooming">Pet Grooming</option>
                       <option value="specialized">Specialized Products</option>
                       <option value="multiple">Multiple Categories</option>
                       <option value="not-sure">Not Sure Yet</option>

@@ -20,6 +20,11 @@
   line-height: 1.1;
 }
 
+/* With no subtitle, the space above and below the title is equal. */
+.heroTitle:last-child {
+  margin-bottom: 0;
+}
+
 .heroSubtitle {
   font-size: 1.25rem;
   font-weight: 400;

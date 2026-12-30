@@ -29,6 +29,7 @@ const productBrief = defineType({
           { title: 'Hair Care', value: 'hair-care' },
           { title: 'Skin Care', value: 'skin-care' },
           { title: 'Body Care', value: 'body-care' },
+          { title: 'Pet Grooming', value: 'pet-grooming' },
           { title: 'Specialized Products', value: 'specialized' },
           { title: 'Multiple Categories', value: 'multiple' },
         ],

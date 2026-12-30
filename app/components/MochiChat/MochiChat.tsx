@@ -34,6 +34,7 @@ function generateGreeting(ctx: ChatFormContext): string {
     'skin-care': 'skin care',
     'hair-care': 'hair care',
     'body-care': 'body care',
+    'pet-grooming': 'pet grooming products',
     'specialized': 'specialty products',
     'multiple': 'your product line',
     'not-sure': 'your product idea',
@@ -66,6 +67,13 @@ function getStarterQuestions(productType?: string): string[] {
         'Do you have eco-friendly packaging?',
         'What are your minimum order quantities?',
         'Do you ship internationally?',
+      ]
+    case 'pet-grooming':
+      return [
+        'What can you make for dogs?',
+        'Can I start from an existing formula?',
+        'What bottle sizes do you offer?',
+        'How does private labeling work?',
       ]
     case 'specialized':
       return [

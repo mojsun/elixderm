@@ -2,6 +2,7 @@ import Link from "next/link";
 import styles from "./Footer.module.css";
 import { getMenuServices, hasPublishedNews } from "@/sanity/sanity-utils";
 import { ADDRESS } from "@/app/lib/business";
+import { ANSWER_PAGE_LIST } from "@/app/lib/answerPages";
 
 export default async function Footer() {
   const [services, hasNews] = await Promise.all([getMenuServices(), hasPublishedNews()]);
@@ -63,6 +64,19 @@ export default async function Footer() {
           </div>
           
           <div className={styles.footerColumn}>
+            <h3 className={styles.footerHeading}>Made for your brand</h3>
+            <ul className={styles.footerLinks}>
+              {ANSWER_PAGE_LIST.map((page) => (
+                <li key={page.slug}>
+                  <Link href={`/${page.slug}`} className={styles.footerLink}>
+                    {page.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          
+          <div className={styles.footerColumn}>
             <h3 className={styles.footerHeading}>Connect</h3>
             <ul className={styles.footerLinks}>
               <li>
@@ -92,6 +106,7 @@ export default async function Footer() {
             <div className={styles.footerLegal}>
               <p className={styles.footerCopyright}>© {new Date().getFullYear()} Elixderm. All rights reserved.</p>
               <div className={styles.footerLegalLinks}>
+                <Link href="/privacy-policy" className={styles.footerLegalLink}>Privacy</Link>
                 <Link href="/sitemap" className={styles.footerLegalLink}>Sitemap</Link>
               </div>
             </div>
